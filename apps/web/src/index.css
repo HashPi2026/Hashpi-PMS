@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   HOTEL PMS — GLOBAL DESIGN SYSTEM
+   ============================================================ */
+
+:root {
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --radius: 0.75rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0d1117;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+@layer components {
+  /* Cards */
+  .pms-card {
+    @apply bg-[#161b22] border border-[#30363d] rounded-xl shadow-card;
+  }
+  .pms-card-hover {
+    @apply pms-card transition-all duration-300 hover:border-brand-500/50 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  
+  /* Glassmorphism */
+  .glass {
+    background: rgba(22, 27, 34, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(48, 54, 61, 0.6);
+  }
+  .glass-light {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Buttons */
+  .btn-primary {
+    @apply bg-gradient-brand text-white px-5 py-2.5 rounded-lg font-semibold text-sm
+           transition-all duration-200 hover:opacity-90 hover:shadow-glow
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-transparent border border-[#30363d] text-slate-300 px-5 py-2.5 rounded-lg
+           font-semibold text-sm transition-all duration-200 hover:border-brand-500
+           hover:text-white active:scale-95;
+  }
+  .btn-danger {
+    @apply bg-gradient-danger text-white px-5 py-2.5 rounded-lg font-semibold text-sm
+           transition-all duration-200 hover:opacity-90 active:scale-95;
+  }
+  .btn-success {
+    @apply bg-gradient-success text-white px-5 py-2.5 rounded-lg font-semibold text-sm
+           transition-all duration-200 hover:opacity-90 active:scale-95;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-slate-400 px-4 py-2 rounded-lg text-sm
+           transition-colors hover:bg-white/5 hover:text-white;
+  }
+  .btn-icon {
+    @apply p-2 rounded-lg bg-white/5 border border-[#30363d] text-slate-400
+           transition-all hover:bg-white/10 hover:text-white hover:border-brand-500/50;
+  }
+
+  /* Inputs */
+  .pms-input {
+    @apply w-full bg-[#0d1117] border border-[#30363d] rounded-lg px-4 py-2.5
+           text-sm text-white placeholder-slate-500 outline-none
+           focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20
+           transition-all duration-200;
+  }
+  .pms-select {
+    @apply pms-input cursor-pointer;
+  }
+  .pms-label {
+    @apply block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-confirmed    { @apply badge bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+  .badge-checked-in   { @apply badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+  .badge-checked-out  { @apply badge bg-slate-500/20 text-slate-400 border border-slate-500/30; }
+  .badge-cancelled    { @apply badge bg-red-500/20 text-red-400 border border-red-500/30; }
+  .badge-tentative    { @apply badge bg-yellow-500/20 text-yellow-400 border border-yellow-500/30; }
+  .badge-no-show      { @apply badge bg-orange-500/20 text-orange-400 border border-orange-500/30; }
+  .badge-vip          { @apply badge bg-gradient-gold text-white; }
+
+  /* Room Status Dots */
+  .room-dot-vacant    { @apply w-2.5 h-2.5 rounded-full bg-emerald-400; }
+  .room-dot-occupied  { @apply w-2.5 h-2.5 rounded-full bg-blue-400; }
+  .room-dot-dirty     { @apply w-2.5 h-2.5 rounded-full bg-orange-400; }
+  .room-dot-clean     { @apply w-2.5 h-2.5 rounded-full bg-emerald-300; }
+  .room-dot-inspected { @apply w-2.5 h-2.5 rounded-full bg-purple-400; }
+  .room-dot-oor       { @apply w-2.5 h-2.5 rounded-full bg-red-400; }
+  .room-dot-maintenance { @apply w-2.5 h-2.5 rounded-full bg-yellow-400; }
+
+  /* Table */
+  .pms-table { @apply w-full text-sm; }
+  .pms-table thead tr { @apply border-b border-[#30363d]; }
+  .pms-table thead th { @apply px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider; }
+  .pms-table tbody tr { @apply border-b border-[#30363d]/50 hover:bg-white/[0.02] transition-colors; }
+  .pms-table tbody td { @apply px-4 py-3.5 text-slate-300; }
+
+  /* Stat Cards */
+  .stat-card {
+    @apply pms-card p-5 flex flex-col gap-3;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-white;
+  }
+  .stat-label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wider;
+  }
+  .stat-change-up   { @apply text-xs font-semibold text-emerald-400; }
+  .stat-change-down { @apply text-xs font-semibold text-red-400; }
+
+  /* Room Cards */
+  .room-card {
+    @apply pms-card p-3 cursor-pointer transition-all duration-200
+           hover:border-brand-500/50 hover:-translate-y-0.5;
+  }
+  .room-card-vacant     { @apply room-card border-l-4 border-l-emerald-500; }
+  .room-card-occupied   { @apply room-card border-l-4 border-l-blue-500; }
+  .room-card-dirty      { @apply room-card border-l-4 border-l-orange-500; }
+  .room-card-clean      { @apply room-card border-l-4 border-l-emerald-300; }
+  .room-card-inspected  { @apply room-card border-l-4 border-l-purple-500; }
+  .room-card-oor        { @apply room-card border-l-4 border-l-red-500; }
+  .room-card-maintenance { @apply room-card border-l-4 border-l-yellow-500; }
+
+  /* Sidebar */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-slate-400 transition-all duration-200 cursor-pointer
+           hover:text-white hover:bg-white/[0.06];
+  }
+  .sidebar-link-active {
+    @apply sidebar-link text-white bg-brand-600/20 border border-brand-500/30;
+  }
+  .sidebar-section {
+    @apply text-[10px] font-bold text-slate-600 uppercase tracking-widest px-3 py-2 mt-4;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply flex items-center justify-between mb-6;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-white;
+  }
+  .page-subtitle {
+    @apply text-sm text-slate-500 mt-0.5;
+  }
+
+  /* KPI Gradient Icon */
+  .kpi-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  }
+
+  /* Animations */
+  .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+  .animate-slide-up { animation: slideUp 0.4s ease-out; }
+}
+
+/* ============================================================
+   CUSTOM ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(-16px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Shimmer Loading */
+.shimmer {
+  background: linear-gradient(90deg, #161b22 25%, #1e293b 50%, #161b22 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(99, 102, 241, 0.3); }
+  50% { box-shadow: 0 0 24px rgba(99, 102, 241, 0.6); }
+}
+.glow-pulse { animation: glowPulse 2s infinite; }
+
+/* Recharts customizations */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #161b22 !important;
+  border: 1px solid #30363d !important;
+  border-radius: 8px !important;
+  color: #e2e8f0 !important;
+}
+.recharts-cartesian-grid line { stroke: #30363d; }
+
+/* ============================================================
+   MODAL OVERLAY
+   ============================================================ */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  animation: fadeIn 0.2s ease-out;
+}
+.modal-content {
+  @apply pms-card rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto;
+  animation: slideUp 0.3s ease-out;
+}
+
+/* ============================================================
+   TOAST OVERRIDES
+   ============================================================ */
+.react-hot-toast > div { background: #161b22 !important; color: #e2e8f0 !important; border: 1px solid #30363d !important; }
+
+/* ============================================================
+   PRICING TOGGLE SWITCH
+   ============================================================ */
+.pricing-toggle { transition: all 0.3s ease; }
+.pricing-static { @apply border-l-4 border-l-emerald-500; }
+.pricing-dynamic { @apply border-l-4 border-l-purple-500; }
